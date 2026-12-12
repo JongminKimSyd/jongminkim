@@ -1,8 +1,26 @@
-import React, { act } from 'react';
-import { createRoot } from 'react-dom/client';
-import App from './App';
+require('@babel/register');
+require.extensions['.css'] = () => {};
 
+const assert = require('node:assert/strict');
+const { afterEach, beforeEach, describe, it } = require('node:test');
+const { JSDOM } = require('jsdom');
+const dom = new JSDOM('<!doctype html><html><body></body></html>', {
+  url: 'http://localhost',
+});
+
+global.window = dom.window;
+global.document = dom.window.document;
+Object.defineProperty(global, 'navigator', {
+  configurable: true,
+  value: dom.window.navigator,
+});
+global.HTMLElement = dom.window.HTMLElement;
 global.IS_REACT_ACT_ENVIRONMENT = true;
+
+const React = require('react');
+const { act } = React;
+const { createRoot } = require('react-dom/client');
+const App = require('./App').default;
 
 describe('portfolio app', () => {
   let container;
@@ -14,7 +32,7 @@ describe('portfolio app', () => {
     root = createRoot(container);
 
     act(() => {
-      root.render(<App />);
+      root.render(React.createElement(App));
     });
   });
 
@@ -28,37 +46,43 @@ describe('portfolio app', () => {
   it('connects each navigation link to a page section', () => {
     const navigationLinks = container.querySelectorAll('#nav a.smoothscroll');
 
-    expect(navigationLinks.length).toBeGreaterThan(0);
+    assert.ok(navigationLinks.length > 0);
     navigationLinks.forEach((link) => {
-      expect(container.querySelector(link.getAttribute('href'))).not.toBeNull();
+      assert.ok(container.querySelector(link.getAttribute('href')));
     });
   });
 
   it('renders the work history and skill list', () => {
-    expect(container.querySelectorAll('#resume .work .item')).toHaveLength(3);
-    expect(container.querySelector('#resume .work').textContent).toContain('Present');
-    expect(container.querySelectorAll('#resume .skills li')).toHaveLength(9);
+    assert.equal(container.querySelectorAll('#resume .work .item').length, 3);
+    assert.match(container.querySelector('#resume .work').textContent, /Present/);
+    assert.equal(container.querySelectorAll('#resume .skills li').length, 9);
   });
 
   it('links each portfolio card to its matching project details', () => {
     const projectCards = container.querySelectorAll('#portfolio-wrapper .portfolio-item');
 
-    expect(projectCards).toHaveLength(8);
+    assert.equal(projectCards.length, 8);
     projectCards.forEach((card) => {
       const modalId = card.querySelector('a').getAttribute('href');
-      expect(container.querySelector(modalId)).not.toBeNull();
+      assert.ok(container.querySelector(modalId));
     });
-    expect(container.querySelector('#modal-1').textContent).toContain('thrifty.com.au');
+    assert.match(container.querySelector('#modal-1').textContent, /thrifty\.com\.au/);
   });
 
   it('shows external project links only when a URL is provided', () => {
-    expect(container.querySelectorAll('#portfolio .link-box a:not(.popup-modal-dismiss)')).toHaveLength(6);
-    expect(container.querySelector('#modal-3 .link-box').textContent).not.toContain('Details');
-    expect(container.querySelector('#modal-1 .link-box').textContent).toContain('Details');
+    assert.equal(
+      container.querySelectorAll('#portfolio .link-box a:not(.popup-modal-dismiss)').length,
+      6
+    );
+    assert.doesNotMatch(container.querySelector('#modal-3 .link-box').textContent, /Details/);
+    assert.match(container.querySelector('#modal-1 .link-box').textContent, /Details/);
   });
 
   it('renders the contact form and phone contact link', () => {
-    expect(container.querySelector('#contact iframe[title="contact me"]')).not.toBeNull();
-    expect(container.querySelector('#contact a[href="callto:0422182898"]').textContent).toContain('0422182898');
+    assert.ok(container.querySelector('#contact iframe[title="contact me"]'));
+    assert.match(
+      container.querySelector('#contact a[href="callto:0422182898"]').textContent,
+      /0422182898/
+    );
   });
 });

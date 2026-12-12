@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico" />
+  <link rel="shortcut icon" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <meta name="description" content="Professional portfolio of Jongmin Kim, a senior Sitecore and frontend developer specialising in digital experience delivery." />
   <meta name="theme-color" content="#000000" />
@@ -11,22 +11,20 @@
       manifest.json provides metadata used when your web app is installed on a
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
     -->
-  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+  <link rel="manifest" href="/manifest.json" />
   <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
+      Static assets in the public directory are served from the site root.
+      Vite copies files from the `public` folder to the build output.
       Only files inside the `public` folder can be referenced from the HTML.
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
+      These root-relative paths are used for both development and production.
     -->
 
-  <link rel="stylesheet" href="%PUBLIC_URL%/css/default.css">
-  <link rel="stylesheet" href="%PUBLIC_URL%/css/layout.css">
-  <link rel="stylesheet" href="%PUBLIC_URL%/css/media-queries.css">
-  <link rel="stylesheet" href="%PUBLIC_URL%/css/magnific-popup.css">
-  <script src="%PUBLIC_URL%/js/modernizr.js"></script>
+  <link rel="stylesheet" href="/css/default.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/media-queries.css">
+  <link rel="stylesheet" href="/css/magnific-popup.css">
+  <script src="/js/modernizr.js"></script>
   <title>Jongmin Kim | Senior Web Developer</title>
 </head>
 
@@ -45,13 +43,14 @@
     -->
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-    <script>window.jQuery || document.write('<script src="js/jquery-1.10.2.min.js"><\/script>')</script>
-    <script type="text/javascript" src="js/jquery-migrate-1.2.1.min.js"></script>
-    <script src="js/jquery.flexslider.js"></script>
-    <script src="js/waypoints.js"></script>
-    <script src="js/jquery.fittext.js"></script>
-    <script src="js/magnific-popup.js"></script>
-    <script src="js/init.js"></script>
+    <script>window.jQuery || document.write('<script src="/js/jquery-1.10.2.min.js"><\/script>')</script>
+    <script type="text/javascript" src="/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="/js/jquery.flexslider.js"></script>
+    <script src="/js/waypoints.js"></script>
+    <script src="/js/jquery.fittext.js"></script>
+    <script src="/js/magnific-popup.js"></script>
+    <script src="/js/init.js"></script>
+    <script type="module" src="/src/index.js"></script>
 </body>
 
 </html>
