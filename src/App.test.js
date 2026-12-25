@@ -130,10 +130,12 @@ describe('portfolio app', () => {
   });
 
   it('renders the contact form and phone contact link', () => {
-    assert.ok(container.querySelector('#contact iframe[title="contact me"]'));
+    assert.ok(container.querySelector('#contact iframe[title="Contact form"][height="1032"]'));
     assert.match(
-      container.querySelector('#contact a[href="callto:0422182898"]').textContent,
+      container.querySelector('#contact a[href="tel:0422182898"]').textContent,
       /0422182898/
     );
+    assert.ok(container.querySelector('#contact a[href="mailto:posthink2@gmail.com"]'));
+    assert.doesNotMatch(container.querySelector('#contact').textContent, /undefined/);
   });
 });
