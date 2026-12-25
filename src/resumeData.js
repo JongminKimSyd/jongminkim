@@ -118,7 +118,7 @@ let resumeData = {
         }
     ],
     workhistory: [
-        {name: "NRMA", position: "Senior Web Developer & Tech Lead", startDate: "July 2019", endDate: "", workDescription: "Led digital platform delivery for myNRMA, supporting end-to-end front-end implementation and technical leadership across key customer journeys."},
+        {name: "NRMA", position: "Senior Web Developer & Tech Lead", startDate: "July 2019", endDate: "", workDescription: "Lead end-to-end delivery for myNRMA’s digital platform, spanning hands-on front-end engineering, technical leadership and cloud-based initiatives that support key customer journeys."},
         {name: "Oakton Ltd.", position: "Consultant", startDate: "January 2015", endDate: "June 2019", workDescription: "Delivered strategic digital solutions across multiple client engagements, translating business goals into practical and scalable web implementations."},
         {name: "HotHouse Interactive", position: "Front-end Developer", startDate: "July 2014", endDate: "Jan 2015", workDescription: "Developed and maintained responsive public websites in an agile environment, with a strong focus on usability, accessibility and performance."}
     ],

@@ -71,6 +71,8 @@ describe('portfolio app', () => {
     assert.equal(container.querySelectorAll('#resume .work-item').length, 3);
     assert.match(container.querySelector('#resume .work').textContent, /Present/);
     assert.match(container.querySelector('#resume .work').textContent, /Senior Web Developer & Tech Lead/);
+    assert.match(container.querySelector('#resume .work').textContent, /end-to-end delivery/i);
+    assert.match(container.querySelector('#resume .work').textContent, /cloud-based initiatives/i);
     assert.ok(container.querySelector('#resume .work-item .work-date'));
     assert.ok(container.querySelector('#resume .work-item .work-description'));
     assert.ok(container.querySelector('#resume .education-item'));
