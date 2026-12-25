@@ -12,11 +12,15 @@ let resumeData = {
     skillGroups: [
         {
             name: "Enterprise platforms",
-            skills: ["Sitecore", "SharePoint", "ASP.NET MVC", ".NET", "Entity Framework"]
+            skills: ["Sitecore", "Sitecore JSS", "Headless CMS", "SharePoint", "ASP.NET MVC", ".NET", "Entity Framework"]
         },
         {
-            name: "Frontend engineering",
-            skills: ["JavaScript", "React", "HTML5", "CSS", "Responsive UX", "jQuery", "KnockoutJS", "AngularJS"]
+            name: "Frontend engineering & design",
+            skills: ["JavaScript", "React", "HTML5", "CSS", "Responsive UX", "Figma", "jQuery", "KnockoutJS", "AngularJS"]
+        },
+        {
+            name: "Distributed systems & cloud",
+            skills: ["Microservices", "API gateways", "AWS Lambda"]
         },
         {
             name: "Product delivery",
@@ -26,17 +30,6 @@ let resumeData = {
     works: [
         {
             id: 1,
-            name: "Thrifty",
-            thumbnailImageUrl: "images/portfolio/thrifty.jpg",
-            metaDescription: "Sitecore website development",
-            heroImage: "images/portfolio/modals/thrifty.jpg",
-            jobname: "thrifty.com.au",
-            jobdescription: "Delivered a responsive, customer-facing website experience, translating design into a polished Sitecore implementation that improved usability and conversion opportunities.",
-            jobcategory: "Sitecore, Front-end development",
-            joburl: "http://www.thrifty.com.au"
-        },
-        {
-            id: 2,
             name: "MyNRMA",
             thumbnailImageUrl: "images/portfolio/nrma.jpg",
             metaDescription: "Enterprise web development",
@@ -45,6 +38,17 @@ let resumeData = {
             jobdescription: "Implemented and integrated reusable Sitecore components across the myNRMA platform to support a consistent and engaging member experience.",
             jobcategory: "Web development, Sitecore",
             joburl: "http://www.mynrma.com.au"
+        },
+        {
+            id: 2,
+            name: "Thrifty",
+            thumbnailImageUrl: "images/portfolio/thrifty.jpg",
+            metaDescription: "Sitecore website development",
+            heroImage: "images/portfolio/modals/thrifty.jpg",
+            jobname: "thrifty.com.au",
+            jobdescription: "Delivered a responsive, customer-facing website experience, translating design into a polished Sitecore implementation that improved usability and conversion opportunities.",
+            jobcategory: "Sitecore, Front-end development",
+            joburl: "http://www.thrifty.com.au"
         },
         {
             id: 3,

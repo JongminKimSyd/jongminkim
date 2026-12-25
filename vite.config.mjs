@@ -6,6 +6,12 @@ import { fileURLToPath } from 'node:url';
 const githubPagesDirectory = resolve(fileURLToPath(new URL('.', import.meta.url)), '..', 'JongminKimSyd.github.io');
 
 export default defineConfig({
+  optimizeDeps: {
+    entries: ['index.html'],
+    esbuildOptions: {
+      loader: { '.js': 'jsx' },
+    },
+  },
   plugins: [
     react({
       include: /\.[jt]sx?$/,

@@ -74,9 +74,15 @@ describe('portfolio app', () => {
     assert.ok(container.querySelector('#resume .work-item .work-date'));
     assert.ok(container.querySelector('#resume .work-item .work-description'));
     assert.ok(container.querySelector('#resume .education-item'));
-    assert.equal(container.querySelectorAll('#resume .skill-group').length, 3);
+    assert.equal(container.querySelectorAll('#resume .skill-group').length, 4);
     assert.match(container.querySelector('#resume .skill-groups').textContent, /Sitecore/);
+    assert.match(container.querySelector('#resume .skill-groups').textContent, /Sitecore JSS/);
+    assert.match(container.querySelector('#resume .skill-groups').textContent, /Headless CMS/);
     assert.match(container.querySelector('#resume .skill-groups').textContent, /React/);
+    assert.match(container.querySelector('#resume .skill-groups').textContent, /Figma/);
+    assert.match(container.querySelector('#resume .skill-groups').textContent, /Microservices/);
+    assert.match(container.querySelector('#resume .skill-groups').textContent, /API gateways/);
+    assert.match(container.querySelector('#resume .skill-groups').textContent, /AWS Lambda/);
     assert.match(container.querySelector('#resume .skill-groups').textContent, /Accessibility/);
     assert.match(container.querySelector('#resume #skills-heading').textContent, /AI-accelerated/);
     assert.equal(container.querySelectorAll('#resume [role="progressbar"]').length, 0);
@@ -96,6 +102,11 @@ describe('portfolio app', () => {
     const projectCards = container.querySelectorAll('#portfolio-wrapper .portfolio-item');
 
     assert.equal(projectCards.length, 8);
+    assert.match(projectCards[0].textContent, /MyNRMA/);
+    assert.match(
+      container.querySelector(projectCards[0].querySelector('a').getAttribute('href')).textContent,
+      /mynrma\.com\.au/
+    );
     projectCards.forEach((card) => {
       const modalId = card.querySelector('a').getAttribute('href');
       assert.ok(container.querySelector(modalId));
@@ -104,7 +115,7 @@ describe('portfolio app', () => {
       assert.doesNotMatch(card.className, /\bcolumns\b/);
     });
     assert.doesNotMatch(container.querySelector('#portfolio-wrapper').className, /cf|bgrid|s-bgrid/);
-    assert.match(container.querySelector('#modal-1').textContent, /thrifty\.com\.au/);
+    assert.match(container.querySelector('#modal-2').textContent, /thrifty\.com\.au/);
   });
 
   it('shows external project links only when a URL is provided', () => {
