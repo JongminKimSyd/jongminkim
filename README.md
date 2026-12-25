@@ -15,4 +15,6 @@ Run the test suite with `npm test` (Node.js 18 or newer).
 
 ## Production build
 
-Run `npm run build` to generate the deployable site in `build/`.
+Run `npm run build` to generate the deployable site in the sibling
+`JongminKimSyd.github.io/` repository. The build preserves files already in
+that folder and updates the generated site entry point and assets.
