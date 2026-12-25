@@ -2,6 +2,8 @@
 
 ## Development
 
+Requires Node.js 26 or newer.
+
 Install dependencies and start the Vite development server:
 
 ```sh
@@ -11,7 +13,7 @@ npm start
 
 ## Tests
 
-Run the test suite with `npm test` (Node.js 18 or newer).
+Run the test suite with `npm test`.
 
 ## Production build
 
