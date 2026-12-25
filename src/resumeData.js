@@ -8,17 +8,20 @@ let resumeData = {
     "postcode": "2000",
     "location": "Sydney",
     "country": "Australia",
-    "role": ["Senior Full stack Sitecore Developer", "Digital Experience Consultant"],
-    skills: [        
-        {skillname:"Sitecore", barwidth: "100"},
-        {skillname:"ASP.NET MVC", barwidth: "95"},
-        {skillname:"JavaScript", barwidth: "90"},
-        {skillname:"React", barwidth: "90"},
-        {skillname:"HTML5", barwidth: "95"},        
-        {skillname:"CSS", barwidth: "85"},
-        {skillname:"jQuery", barwidth:"90"},        
-        {skillname:"KnockOutJS", barwidth: "85"},        
-        {skillname:"AngularJS", barwidth: "50"},        
+    "role": ["Senior Web Developer", "Tech Lead"],
+    skillGroups: [
+        {
+            name: "Enterprise platforms",
+            skills: ["Sitecore", "SharePoint", "ASP.NET MVC", ".NET", "Entity Framework"]
+        },
+        {
+            name: "Frontend engineering",
+            skills: ["JavaScript", "React", "HTML5", "CSS", "Responsive UX", "jQuery", "KnockoutJS", "AngularJS"]
+        },
+        {
+            name: "Product delivery",
+            skills: ["Technical consulting", "Reusable components", "Accessibility", "Content management", "Documentation", "Solution estimation"]
+        }
     ],
     works: [
         {
@@ -111,7 +114,7 @@ let resumeData = {
         }
     ],
     workhistory: [
-        {name: "NRMA", position: "Senior Web Developer", startDate: "July 2019", endDate: "", workDescription: "Led digital platform delivery for myNRMA, supporting end-to-end front-end implementation and technical leadership across key customer journeys."},
+        {name: "NRMA", position: "Senior Web Developer & Tech Lead", startDate: "July 2019", endDate: "", workDescription: "Led digital platform delivery for myNRMA, supporting end-to-end front-end implementation and technical leadership across key customer journeys."},
         {name: "Oakton Ltd.", position: "Consultant", startDate: "January 2015", endDate: "June 2019", workDescription: "Delivered strategic digital solutions across multiple client engagements, translating business goals into practical and scalable web implementations."},
         {name: "HotHouse Interactive", position: "Front-end Developer", startDate: "July 2014", endDate: "Jan 2015", workDescription: "Developed and maintained responsive public websites in an agile environment, with a strong focus on usability, accessibility and performance."}
     ],

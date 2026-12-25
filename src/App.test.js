@@ -52,10 +52,44 @@ describe('portfolio app', () => {
     });
   });
 
-  it('renders the work history and skill list', () => {
-    assert.equal(container.querySelectorAll('#resume .work .item').length, 3);
+  it('renders the about profile, credentials, and contact actions', () => {
+    const about = container.querySelector('#about');
+
+    assert.match(about.textContent, /more than 12 years of experience/);
+    assert.match(about.textContent, /Sitecore, \.NET and front-end engineering/);
+    assert.match(about.textContent, /University of Canberra/);
+    assert.match(about.querySelector('.about-role').textContent, /Senior Web Developer · Tech Lead/);
+    assert.match(container.querySelector('#home').textContent, /Senior Web Developer.*Tech Lead/);
+    assert.ok(about.querySelector('img[alt="Portrait of Jongmin Kim"][src="/images/jongmin_profile.png"]'));
+    assert.ok(about.querySelector('.about-contact[href="#contact"]'));
+    assert.ok(about.querySelector('.about-email a[href="mailto:posthink2@gmail.com"]'));
+    assert.ok(about.querySelector('a[download][href="/download/Long.jongmin.kim.pdf"]'));
+    assert.doesNotMatch(about.textContent, /undefined/);
+  });
+
+  it('renders work history and clearly grouped, AI-era capabilities', () => {
+    assert.equal(container.querySelectorAll('#resume .work-item').length, 3);
     assert.match(container.querySelector('#resume .work').textContent, /Present/);
-    assert.equal(container.querySelectorAll('#resume .skills li').length, 9);
+    assert.match(container.querySelector('#resume .work').textContent, /Senior Web Developer & Tech Lead/);
+    assert.ok(container.querySelector('#resume .work-item .work-date'));
+    assert.ok(container.querySelector('#resume .work-item .work-description'));
+    assert.ok(container.querySelector('#resume .education-item'));
+    assert.equal(container.querySelectorAll('#resume .skill-group').length, 3);
+    assert.match(container.querySelector('#resume .skill-groups').textContent, /Sitecore/);
+    assert.match(container.querySelector('#resume .skill-groups').textContent, /React/);
+    assert.match(container.querySelector('#resume .skill-groups').textContent, /Accessibility/);
+    assert.match(container.querySelector('#resume #skills-heading').textContent, /AI-accelerated/);
+    assert.equal(container.querySelectorAll('#resume [role="progressbar"]').length, 0);
+  });
+
+  it('renders all testimonials without requiring the legacy slider', () => {
+    const testimonials = container.querySelectorAll('#testimonials .testimonial-card');
+
+    assert.equal(testimonials.length, 2);
+    testimonials.forEach((testimonial) => {
+      assert.ok(testimonial.querySelector('blockquote p').textContent.length > 0);
+    });
+    assert.equal(container.querySelector('#testimonials .flexslider'), null);
   });
 
   it('links each portfolio card to its matching project details', () => {
@@ -65,7 +99,11 @@ describe('portfolio app', () => {
     projectCards.forEach((card) => {
       const modalId = card.querySelector('a').getAttribute('href');
       assert.ok(container.querySelector(modalId));
+      assert.ok(card.querySelector('.project-copy h3').textContent.length > 0);
+      assert.ok(card.querySelector('.project-copy p').textContent.length > 0);
+      assert.doesNotMatch(card.className, /\bcolumns\b/);
     });
+    assert.doesNotMatch(container.querySelector('#portfolio-wrapper').className, /cf|bgrid|s-bgrid/);
     assert.match(container.querySelector('#modal-1').textContent, /thrifty\.com\.au/);
   });
 

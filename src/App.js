@@ -16,7 +16,7 @@ class App extends Component {
       <div className="App">
          <Header resumeData={resumeData} />
          <About resumeData={resumeData} />
-         <Resume skills={resumeData.skills} workhistory={resumeData.workhistory}/>
+         <Resume skillGroups={resumeData.skillGroups} workhistory={resumeData.workhistory}/>
          <Portfolio works={resumeData.works}/>
          <Testimonials />
          <Contact resumeData={resumeData} />

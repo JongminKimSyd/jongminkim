@@ -21,8 +21,13 @@ export default class Header extends Component {
                 </nav> {/* end #nav-wrap */ }
         <div className="row banner">
             <div className="banner-text">
+                <p className="eyebrow">Digital experience · Sydney, Australia</p>
                 <h1 className="responsive-headline">I'm {data.name}.</h1>
-                <h3>I'm a {data.location}-based <span>{data.role[0]}</span>, <span>{data.role[1]}</span>, and <span>{data.role[2]}</span> delivering high-quality digital experiences for enterprise and government clients. Let's <a className="smoothscroll" href="#about">start scrolling</a> and learn more <a className="smoothscroll" href="#about">about my work</a>.</h3>
+                <h3>A {data.location}-based <span>{data.role[0]}</span> and <span>{data.role[1]}</span> delivering reliable, accessible digital experiences for enterprise and government clients.</h3>
+                <div className="hero-actions">
+                    <a className="hero-button hero-button-primary smoothscroll" href="#portfolio">View my work</a>
+                    <a className="hero-button hero-button-secondary smoothscroll" href="#contact">Get in touch</a>
+                </div>
                 <hr />
                 <SocialList sns={data.sns} listType="social" />
             </div>

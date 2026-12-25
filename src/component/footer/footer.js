@@ -10,8 +10,8 @@ export default class Footer extends Component {
                         <SocialList sns={this.props.resumeData.sns} listType="social-links" />
 
                         <ul className="copyright">
-                            <li>&copy; Copyright 2014 CeeVee</li>
-                            <li>Design by <a title="Styleshout" href="http://www.styleshout.com/">Styleshout</a></li>
+                            <li>&copy; {new Date().getFullYear()} Jongmin Kim</li>
+                            <li>Built with care in Sydney</li>
                         </ul>
 
                     </div>

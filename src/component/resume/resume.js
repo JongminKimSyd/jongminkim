@@ -1,44 +1,32 @@
 import React from 'react'
 
-class SkillBar extends React.Component {
-    render() {
-        return (
-            <li><span className="bar-expand" style={{ width: this.props.barwidth }} /><em>{this.props.skillname}</em></li>
-        );
-    }
-}
-
 class WorkHistoryRow extends React.Component {
     render() {
         const historyItem = this.props.historyItem;
         let endDate = historyItem.endDate === "" ? "Present" : historyItem.endDate;
 
         return (
-            <div className="row item">
-                <div className="twelve columns">
-                    <h3>{historyItem.name}</h3>
-                    <p className="info">{historyItem.position} <span>•</span> <em className="date">{historyItem.startDate} - {endDate}</em></p>
-                    <p>{historyItem.workDescription}</p>
+            <article className="work-item">
+                <div className="work-item-heading">
+                    <div>
+                        <h3>{historyItem.name}</h3>
+                        <p className="work-position">{historyItem.position}</p>
+                    </div>
+                    <p className="work-date">{historyItem.startDate} – {endDate}</p>
                 </div>
-            </div>
+                <p className="work-description">{historyItem.workDescription}</p>
+            </article>
         );
     }
 }
 
 export default class Resume extends React.Component {
     render() {
-        const skills = this.props.skills;
-        const skillRows = [];
-        skills.forEach((skill) => {
-            skillRows.push(<SkillBar skillname={skill.skillname} barwidth={`${skill.barwidth}%`} key={skill.skillname} />);
-        });
+        const skillGroups = this.props.skillGroups;
 
-        const workHistory = this.props.workhistory;
-        const workHistoryRows = [];
-
-        workHistory.forEach((workhistoryItem) => {
-            workHistoryRows.push(<WorkHistoryRow historyItem={workhistoryItem} key={workhistoryItem.name} />);
-        });
+        const workHistoryRows = this.props.workhistory.map((workhistoryItem) => (
+            <WorkHistoryRow historyItem={workhistoryItem} key={workhistoryItem.name} />
+        ));
 
 
         return (
@@ -46,7 +34,7 @@ export default class Resume extends React.Component {
                 {/* Work----------------------------------------------- */}
                 <div className="row work">
                     <div className="three columns header-col">
-                        <h1><span>Work</span></h1>
+                        <h1><span>Experience</span></h1>
                     </div>
                     <div className="nine columns main-col">
                         {workHistoryRows}
@@ -55,14 +43,22 @@ export default class Resume extends React.Component {
                 {/* Skills----------------------------------------------- */}
                 <div className="row skill">
                     <div className="three columns header-col">
-                        <h1><span>Skills</span></h1>
+                        <h1><span>Capabilities</span></h1>
                     </div>
                     <div className="nine columns main-col">
-                        <p>My core strengths lie in front-end engineering, responsive UX implementation, technical consultation, source control, documentation and solution estimation. I have worked across a range of enterprise and public-sector projects, delivering maintainable, user-focused web experiences using current technologies and best practices.</p>
-                        <div className="bars">
-                            <ul className="skills">
-                                {skillRows}
-                            </ul>
+                        <div className="skills-intro">
+                            <h2 id="skills-heading">Engineering for an AI-accelerated world</h2>
+                            <p>AI can speed up implementation; successful digital products still need platform knowledge, thoughtful architecture and careful validation. I bring deep enterprise web experience to building accessible, maintainable experiences around real customer and business needs.</p>
+                        </div>
+                        <div className="skill-groups" aria-labelledby="skills-heading">
+                            {skillGroups.map((group) => (
+                                <article className="skill-group" key={group.name}>
+                                    <h3>{group.name}</h3>
+                                    <ul className="skill-tags">
+                                        {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
+                                    </ul>
+                                </article>
+                            ))}
                         </div>{/* end skill-bars */}
                     </div> {/* main-col end */}
                 </div> {/* End skills */}
@@ -72,14 +68,11 @@ export default class Resume extends React.Component {
                         <h1><span>Education</span></h1>
                     </div>
                     <div className="nine columns main-col">
-                        <div className="row item">
-                            <div className="twelve columns">
-                                <h3>University of Canberra</h3>
-                                <p className="info">Bachelor of Information Technology <span>•</span> <em className="date">Dec 2013</em></p>
-                                <p>This degree developed a strong foundation in software design, systems thinking, project delivery and communication. It included practical experience across .NET development, object-oriented programming, systems analysis and structured methodologies, equipping me to deliver effective technology solutions in real-world business settings.
-                                </p>
-                            </div>
-                        </div> {/* item end */}
+                        <article className="education-item">
+                            <h3>University of Canberra</h3>
+                            <p className="info">Bachelor of Information Technology <span>•</span> <em className="date">Dec 2013</em></p>
+                            <p>This degree developed a strong foundation in software design, systems thinking, project delivery and communication. It included practical experience across .NET development, object-oriented programming, systems analysis and structured methodologies, equipping me to deliver effective technology solutions in real-world business settings.</p>
+                        </article>
                     </div> {/* main-col end */}
                 </div> {/* End Education */}
             </section>
